@@ -1,0 +1,10 @@
+# env
+.env
+
+# Go binary
+rename
+
+# Go build cache / test artifacts
+*.test
+*.out
+dist/
