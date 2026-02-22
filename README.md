@@ -1,33 +1,54 @@
-# Gemini Image Renamer
+# rename
 
-Uses Google Gemini AI to analyze images and rename them with descriptive, SEO-friendly filenames.
+AI-powered image renamer using Google Gemini. Analyzes images and renames them with descriptive filenames — concurrently.
+
+## Install
+
+```bash
+go install github.com/muhammedsamal/rename@latest
+```
 
 ## Setup
 
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/muhammedsamal/gemini-image-analysis.git
-   cd gemini-image-analysis
-   ```
+Copy `.env.example` to `.env` and add your API key ([get one here](https://makersuite.google.com/app/apikey)):
 
-2. Set your API key ([get one here](https://makersuite.google.com/app/apikey)):
-   ```bash
-   export GEMINI_API_KEY='your-api-key-here'
-   ```
+```bash
+cp .env.example .env
+```
 
 ## Usage
 
-Set the folder path in the script and run:
 ```bash
-uv run gemini-image-analysis.py
+rename
 ```
 
-**Supported formats:** `.jpg`, `.jpeg`, `.png`, `.webp`
+On first run you'll be guided through:
+1. **Folder selection** — Finder picker opens, or type a path manually
+2. **Naming format** — choose how filenames are generated
+3. **How many** — rename all or a subset; already-renamed images are skipped
 
-## Troubleshooting
+## Naming Formats
 
-| Error | Fix |
-|-------|-----|
-| `PermissionDenied` | Check API key and Gemini API access |
-| `FileNotFoundError` | Verify folder path and permissions |
-| `ResourceExhausted` | Hit rate limit — wait or upgrade tier |
+| Option | Example |
+|--------|---------|
+| Normal Case | `Golden Retriever Park` |
+| Sentence case | `Golden retriever park` |
+| all lower | `golden retriever park` |
+| dash-case | `golden-retriever-park` |
+| Custom | `holiday_{name}` → `holiday-golden-retriever-park` |
+
+Change format anytime: `rename --format`
+
+## Flags
+
+| Flag | Description |
+|------|-------------|
+| `--path <folder>` | Set/update the folder path |
+| `--format` | Change the naming convention |
+| `--count <n>` | Set default concurrency (default: 3) |
+| `--delete` | Clear all saved state |
+| `--help` | Show help |
+
+## Supported Formats
+
+`.jpg` `.jpeg` `.png` `.webp`
