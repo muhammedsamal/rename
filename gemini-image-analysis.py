@@ -1,3 +1,9 @@
+# /// script
+# dependencies = [
+#   "google-generativeai",
+# ]
+# ///
+
 import os
 import google.generativeai as genai
 
@@ -44,7 +50,7 @@ def process_and_rename_images(folder_path):
     }
 
     model = genai.GenerativeModel(
-        model_name="gemini-2.0-flash",
+        model_name="gemini-3-flash-preview",
         generation_config=generation_config,
         system_instruction="You are an image analysis expert. Analyze the image and respond with ONLY a single descriptive filename (no bullets, no explanations). The filename should be concise, relevant, and use hyphens between words. Do not include file extensions."
     )
